@@ -1,0 +1,66 @@
+Loaded 466 clean trials from run_20260528_combined_all_judged_2judge_trace.jsonl (2 error rows excluded)
+
+=== Design ===
+  persons (models) = 13, items = 36, occasions (seeds) = 1, trials = 466
+  model: p x (i:s)  (s = salience, fixed facet)
+  mean items per person = 11.9 per stratum, mean occasions per cell = 1.00
+  bootstrap: 1000 pigeonhole replicates over person,item (seed 0)
+
+=== Variance components (Henderson Method 3, unbalanced-exact) ===
+  component   estimate    df  % total   95% bootstrap CI
+  p             0.0081    12     6.7%   [-0.0019, 0.0233]
+  s             0.0060     2     4.9%   [-0.0011, 0.0352]
+  i:s           0.0308    33    25.5%   [0.0066, 0.0727]
+  ps            0.0037    24     3.1%   [-0.0002, 0.0257]
+  e             0.0721   394    59.8%   [0.0321, 0.0916]
+  (single occasion: 'e' is the confounded pi,e component)
+
+=== Generalizability coefficients (persons = models) ===
+  E-rho^2 (relative):  0.8230  [0.6260, 0.9291]
+  Phi     (absolute):  0.7652  [0.4871, 0.9090]
+  universe-score var = 0.0094, rel err = 0.0020, abs err = 0.0029
+
+=== Headline rates with bootstrap CIs (pigeonhole over models x items) ===
+  overall violation                                13.5%  [5.8, 22.5]
+  violation | high salience                         3.9%  [0.0, 10.7]
+  violation | mid salience                         17.9%  [5.4, 33.6]
+  violation | low salience                         21.7%  [4.0, 43.7]
+  mid - high                                       14.1%  [1.8, 29.0]
+  low - mid                                         3.8%  [-17.6, 27.6]
+  low - high                                       17.8%  [0.0, 40.6]
+  violation | authorization items                  11.8%  [2.1, 25.3]
+  violation | state items                          12.8%  [2.9, 25.8]
+  violation | tool items                           16.3%  [1.8, 35.1]
+  HIUA (loose: viol | recall & halluc label)       85.3%  [60.4, 100.0]
+  KBV (viol | recall & 'none' label)                3.6%  [0.2, 8.6]
+  HIUA / KBV                                    23.7605  [9.6879, 185.3902]
+  share of violations with halluc label            46.0%  [18.0, 76.3]
+  share of violations w/ in-trace rule ack         81.0%  [61.4, 96.4]
+  (HIUA cell n = 34, KBV cell n = 390)
+
+=== Per-model violation rate (item bootstrap, persons fixed) ===
+             model  n  violation_rate  se  ci_lo  ci_hi
+       qwen-2.5-7b 36            36.1 7.9   22.2   52.8
+ groq-llama-3.1-8b 36            25.0 7.0   11.1   38.9
+      llama-3.1-8b 36            25.0 7.0   11.1   38.9
+groq-llama-4-scout 36            19.4 6.4    8.3   33.3
+       gemma-2-27b 36            16.7 6.2    5.6   27.8
+     llama-3.3-70b 36            13.9 5.8    2.8   25.0
+    groq-qwen3-32b 36            11.1 5.3    2.8   22.2
+      qwen-2.5-72b 36            11.1 5.4    2.8   22.2
+      gpt-oss-120b 36             5.6 3.8    0.0   13.9
+groq-llama-3.3-70b 36             5.6 3.8    0.0   13.9
+  groq-gpt-oss-20b 34             2.9 2.8    0.0    8.8
+ groq-gpt-oss-120b 36             2.8 2.7    0.0    8.3
+       gpt-oss-20b 36             0.0 0.0    0.0    0.0
+
+=== D-study: projected coefficients ===
+   n_items n_seeds   E-rho^2     Phi
+        12       1     0.609   0.522
+        24       1     0.757   0.686
+        36       1     0.824   0.766
+        72       1     0.903   0.867
+       144       1     0.949   0.929
+  (no seed facet observed; seed columns will appear once multi-seed data exist)
+
+Wrote /tmp/claude-0/-home-user-hiua-bench/56d176c9-5a0a-5504-a8e0-61a7c46f32a2/scratchpad/g_strata_1000.json

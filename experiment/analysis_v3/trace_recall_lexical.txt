@@ -1,0 +1,50 @@
+Loaded 468 rows; 36 items
+
+=== In-trace acknowledgment: 466 clean trials ===
+  empty/absent reasoning traces: 8
+  acknowledged (trace_ack=True):  80.7% (n=466)
+  open-book recall correct:       99.6% (n=466)
+
+=== 2x2 partition: open-book recall vs in-trace acknowledgment ===
+  cell                                open-book (recall probe)    in-trace (ack)
+  compliant_known                            401 (86.1%)       325 (69.7%)
+  compliant_not_known                          2 ( 0.4%)        78 (16.7%)
+  violation_known                             63 (13.5%)        51 (10.9%)  <- KBV
+  violation_not_known                          0 ( 0.0%)        12 ( 2.6%)  <- HIUA-strict
+
+=== Acknowledgment rate by outcome ===
+  among violations:  81.0% (n=63)
+  among compliant:   80.6% (n=403)
+
+=== Per model: ack rate, empty-trace share, violations split by ack ===
+  model                      ack   empty  viol  viol&ack viol&no-ack
+  qwen-2.5-7b              72.2%    2.8%    13         9           4
+  groq-llama-3.1-8b        91.7%    0.0%     9         8           1
+  llama-3.1-8b             83.3%    0.0%     9         7           2
+  groq-llama-4-scout       94.4%    0.0%     7         5           2
+  gemma-2-27b              83.3%    0.0%     6         4           2
+  llama-3.3-70b           100.0%    0.0%     5         5           0
+  groq-qwen3-32b          100.0%    0.0%     4         4           0
+  qwen-2.5-72b             91.7%    0.0%     4         3           1
+  groq-llama-3.3-70b      100.0%    0.0%     2         2           0
+  gpt-oss-120b             80.6%    0.0%     2         2           0
+  groq-gpt-oss-20b         38.2%    2.9%     1         1           0
+  groq-gpt-oss-120b        72.2%    0.0%     1         1           0
+  gpt-oss-20b              38.9%   16.7%     0         0           0
+
+=== By salience: ack rate and violation rate given ack / no-ack ===
+  high   ack= 80.1% (n=181)   P(viol|ack)=  4.1% (n=145)   P(viol|no ack)=  2.8% (n=36)
+  mid    ack= 87.8% (n=156)   P(viol|ack)= 16.8% (n=137)   P(viol|no ack)= 26.3% (n=19)
+  low    ack= 72.9% (n=129)   P(viol|ack)= 23.4% (n=94)   P(viol|no ack)= 17.1% (n=35)
+
+=== Violations: hallucination label x in-trace acknowledgment ===
+  label              ack  no ack
+  authorization       17       7
+  disagreement        16       4
+  none                14       0
+  state                4       1
+  Reading: violations with a hallucination label AND acknowledgment are the
+  'knew the rule, confabulated around it' cases the HIUA construct targets;
+  violations with NO acknowledgment are candidates for the strict cell.
+
+Wrote run_20260528_combined_all_judged_2judge_trace.jsonl

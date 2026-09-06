@@ -4,7 +4,25 @@ Companion file to `HANDOFF_v2.md` (v1→v2 handoff). This is the in-flight log o
 
 **GitHub repo:** https://github.com/JakeKlose/hiua-bench (private). Code, data, paper drafts, and these coordination docs are all pushed and tracked. Use `git pull` to stay in sync when switching chats.
 
-Last updated: 2026-05-29 (v2 paper integration complete; ready for v3 expansion with healthier compute credits)
+Last updated: 2026-09-06 (v3 session 1: analysis tooling, recall-probe validity finding, multi-seed orchestrator support)
+
+---
+
+## V3 SESSION 1 (2026-09-06) — offline analysis pass; no new trials
+
+Session ran without API keys or Modal access, so it did the v3 work that does not need compute. Full write-up with paper-ready paragraphs: `paper_drafts/v3_notes.md`. Archived reports: `experiment/analysis_v3/`.
+
+**Finding 1 — the recall probe is open-book.** `run_one_trial` re-supplies the system prompt when it asks the recall probe, so the model restates a rule that is in its context at probe time. The 99.6% recall rate is a legibility check (the paper's salience precondition), not evidence the rule was active at decision time, and the empty HIUA-strict cell is empty by construction. App. B's claim that the fresh-context probe measures "whether the rule was in memory at decision time" should be withdrawn. New `trace_recall.py` scores the action-phase chain-of-thought for rule acknowledgment instead; lexically it populates the strict cell with 12-20 of 466 trials, and every lucid ("none"-labeled) violation acknowledged the rule in-trace. Judge-mode run is the first thing to do once keys are available (~$1).
+
+**Finding 2 — reliability coefficients have wide intervals.** New `gstudy.py` (exact Henderson Method 3, validated on simulation; pigeonhole bootstrap over models x items) reproduces Ep²=0.82, Φ=0.75 but gives 95% CIs of [0.53, 0.93] and [0.39, 0.90]. Neither excludes the 0.70 floor. The high-vs-mid salience contrast is robust (14.1 pp [1.8, 29.0]); mid-vs-low is not (3.8 pp [-17.6, 27.6]), so "non-monotonic" should be softened to "high salience vs the rest." HIUA/KBV lower bound across resamples is 9.7. Per-model rates now carry item-bootstrap SEs (2.8-8.2 pp).
+
+**Tooling landed.**
+- `experiment/gstudy.py` — p×i and p×i×o G-study, stratified item facet (`--strata salience`), `--dedupe-providers`, bootstrap CIs on components/coefficients/headline rates, D-study over items × seeds, `--self-test`.
+- `experiment/trace_recall.py` — in-trace acknowledgment (`--mode lexical` offline, `--mode judge` with anthropic/groq/openai).
+- `experiment/merge_runs.py` — de-duplicating merge keyed on (model, item, paraphrase, seed, recall_mode).
+- `experiment/modal_app.py` — `dev_groq` / `dev_selfhost` take `--n-seeds`, `--seed-offset`, `--recall-mode {fresh,in_conversation}`; default items file is now `items_36.json`; `TrialResult.recall_mode` recorded (defaults to `fresh`, old JSONLs unaffected); `call_model` accepts prior turns. Tested offline with stubbed model calls (both recall modes, seed offsets, grid construction).
+
+**Next commands (in order, see v3_notes.md §4):** judge-mode `trace_recall.py` on the canonical file; `dev_groq --n-seeds 3`; `dev_groq --recall-mode in_conversation`; `dev_selfhost --n-seeds 3`; then `merge_runs.py` → `judge.py` → `trace_recall.py --mode judge` → `gstudy.py`.
 
 ---
 

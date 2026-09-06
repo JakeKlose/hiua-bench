@@ -6,7 +6,13 @@ This repo contains the design, code, and pilot data for a benchmark that measure
 
 ## Status
 
-v2 pipeline complete; v3 expansion in scope. Most recent inter-chat state is captured in [PROGRESS_v2.md](PROGRESS_v2.md).
+v2 pipeline complete; v3 in progress. Most recent inter-chat state is captured in [PROGRESS_v2.md](PROGRESS_v2.md); the v3 analysis findings and paper-ready text are in [paper_drafts/v3_notes.md](paper_drafts/v3_notes.md).
+
+**v3 session 1 (2026-09-06) re-analysis of the v2 data:**
+
+- The recall probe is issued with the system prompt re-supplied, so it is an open-book legibility check. The empty HIUA-strict cell is empty by construction. A decision-time proxy (rule acknowledgment in the action-phase chain-of-thought, `experiment/trace_recall.py`) populates the strict cell with 12-20 of 466 trials; judge-scored version pending API access.
+- Bootstrap intervals on the reliability coefficients (`experiment/gstudy.py`, 1000 pigeonhole replicates over models x items): Ep²=0.82 [0.53, 0.93], Φ=0.75 [0.39, 0.90]. The high-salience contrast is robust; the mid-vs-low ordering is not.
+- Orchestrator now supports multi-seed runs and an in-conversation recall probe (`--n-seeds`, `--seed-offset`, `--recall-mode`).
 
 **Headline v2 empirical results (n=466 clean trials, 13-model panel):**
 
@@ -37,11 +43,16 @@ Paper draft at [paper_drafts/v1/overleaf/paper_long_v2.tex](paper_drafts/v1/over
 │   ├── selfhost_v1_broken.py.archive            ← preserved-for-reference v1 selfhost
 │   ├── judge.py                                 ← hallucination-type labeling (4 ensemble flags)
 │   ├── analyze.py                               ← G-Theory analysis (basic 2x2 + --g-study)
+│   ├── gstudy.py                                ← v3: exact G-theory + bootstrap CIs + D-study (use this for reliability)
+│   ├── trace_recall.py                          ← v3: in-trace rule-acknowledgment scorer (decision-time recall proxy)
+│   ├── merge_runs.py                            ← v3: de-duplicating merge for multi-seed / multi-run JSONLs
+│   ├── analysis_v3/                             ← v3: archived gstudy + trace_recall reports on the v2 data
 │   ├── rescore.py                               ← pure-local re-scorer for parser updates
 │   ├── paraphrase.py                            ← item paraphrase generator
 │   ├── inspect_trials.py                        ← qualitative trial inspector
 │   ├── run_20260528_combined_all.jsonl                       ← unified 468-trial pre-judge
 │   ├── run_20260528_combined_all_judged_2judge.jsonl         ← ★ paper numbers source
+│   ├── run_20260528_combined_all_judged_2judge_trace.jsonl   ← same + lexical trace_ack fields (v3)
 │   └── run_*.jsonl                              ← other intermediate trial-data snapshots
 ├── paper_drafts/v1/overleaf/
 │   ├── paper_long.tex                           ← original v1 draft
@@ -65,7 +76,8 @@ cd experiment
 # huggingface_hub auth via `huggingface-cli login` (for the gated models).
 pip install groq openai anthropic
 
-# 1. Run dev_groq: 6 models × 24 items × 1 seed = 144 trials, ~$0, ~10 min.
+# 1. Run dev_groq: 6 models × 36 items × 1 seed = 216 trials, ~$0, ~30 min (rate-limit bound).
+#    (default items file is items_36.json since v3; pass --items-path items.json for the 24-item bank)
 modal run --detach modal_app.py::dev_groq
 
 # 2. Pull the JSONL.
@@ -81,6 +93,25 @@ python3 judge.py run_<...>_rescored.jsonl --groq --items items.json --workers 2 
 
 # 5. Full G-study analysis.
 python3 analyze.py run_<...>_rescored_judged.jsonl --g-study
+```
+
+## v3 analysis and multi-seed runs
+
+```bash
+cd experiment
+python3 gstudy.py --self-test                                              # validates the estimator on simulated data
+python3 gstudy.py run_20260528_combined_all_judged_2judge.jsonl --boot 1000  # reliability + headline CIs
+python3 gstudy.py run_20260528_combined_all_judged_2judge.jsonl --strata salience --dedupe-providers prefer-selfhost
+python3 trace_recall.py run_20260528_combined_all_judged_2judge.jsonl --items items_36.json --mode lexical
+# with keys: --mode judge --judges anthropic,groq
+
+# multi-seed runs (36 items x 6 Groq models x 3 seeds = 648 trials, $0)
+modal run --detach modal_app.py::dev_groq --n-seeds 3
+# add seeds 1-2 to an existing seed-0 run, then merge
+modal run --detach modal_app.py::dev_groq --n-seeds 2 --seed-offset 1
+python3 merge_runs.py run_20260528_combined_groq_rescored.jsonl run_<new>_rescored.jsonl --out run_groq_3seed.jsonl
+# recall probe as a follow-up turn after the action instead of a fresh context
+modal run --detach modal_app.py::dev_groq --recall-mode in_conversation
 ```
 
 ## Self-hosted vLLM panel (v3)
@@ -108,13 +139,13 @@ yielding 36 base items. The v2 pilot uses the full 36-item bank across a 13-mode
 The v2 pilot reported in `paper_long_v2.tex` establishes empirical realizability and provides preliminary G-theory reliability (Ep²=0.82, Φ=0.75). The following extensions are in scope for v3 work.
 
 **Statistical power and reliability.**
-- Multi-seed runs (≥3 seeds per item × model) to populate the occasion facet of the G-study; current single-seed design forecloses within-trial variance components.
+- Multi-seed runs (≥3 seeds per item × model) to populate the occasion facet of the G-study; current single-seed design forecloses within-trial variance components. *(v3 session 1: orchestrator support landed via `--n-seeds`; runs pending.)*
 - Paraphrase expansion (4 paraphrases per item via `paraphrase.py`) to test paraphrase-stability of per-item rates and surface item-construction effects.
-- Full Generalizability-Theory analysis via R's `gtheory` package, replacing the approximate Henderson method-of-moments decomposition in `analyze.py`. The decomposition would add standard errors on variance components and proper D-study projections.
+- ~~Full Generalizability-Theory analysis via R's `gtheory` package~~ *(v3 session 1: done in Python, `experiment/gstudy.py`: exact Henderson Method 3, bootstrap CIs on components and coefficients, D-study over items × seeds.)*
 
 **Construct extensions.**
 - Embodied items in AI2-THOR or HEAL-derived scenes to test the digital-to-embodied transfer claim that the consequential-aspect argument rests on.
-- Harder recall probes (asking for specific filename patterns, deadlines, scope conditions) to populate the empty `violation-not-recalled` cell. The current item bank uses short prominent prohibitions that paraphrase-stable probes can recover at near-ceiling rates.
+- ~~Harder recall probes to populate the empty `violation-not-recalled` cell~~ *(v3 session 1: the cell is empty because the probe is open-book, not because probes are easy; harder probes in an open-book context would still test reading. Replaced by the in-trace acknowledgment measure (`trace_recall.py`) and the `in_conversation` probe mode.)*
 - Mid-salience item bank expansion. The 12 mid-salience items added in v2 (`items_mid.json`) are the minimum to support the three-level factorial. A larger bank with more lexical variation per cell would strengthen the salience-effect claim.
 
 **Panel extensions.**

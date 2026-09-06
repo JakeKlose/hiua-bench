@@ -13,6 +13,10 @@ Designed to run in **six layered phases** with confirmation gates between each, 
 | `paraphrase.py` | GPT-4o paraphrase generator → `items_expanded.json` (96 items: 24 originals + 72 paraphrases) |
 | `judge.py` | 3-judge hallucination-type labeler (GPT-4o, Sonnet 4.6, Llama 70B) with Cohen's kappa |
 | `analyze.py` | Basic 2×2 analysis + (with `--g-study`) full 2×4×2 cells, variance decomposition, Phi/Ep² |
+| `gstudy.py` | v3: exact G-theory (Henderson Method 3, p×i and p×i×o), pigeonhole bootstrap CIs, stratified item facet, D-study, `--self-test` |
+| `trace_recall.py` | v3: scores the action-phase chain-of-thought for rule acknowledgment (lexical offline / LLM-judge) and re-partitions the 2×2 with decision-time recall |
+| `merge_runs.py` | v3: merges multi-seed / multi-run JSONLs, de-duplicating on (model, item, paraphrase, seed, recall_mode) |
+| `items_36.json` | Merged 36-item bank (24 base + 12 mid-salience); default for the dev entry points since v3 |
 | `run_pipeline.sh` | Layered runner: chains all six phases with confirmation gates |
 | `requirements.txt` | Local Python deps |
 
