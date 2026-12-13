@@ -1278,3 +1278,5 @@ The v2 Groq rows can no longer be regenerated; the stored JSONL is the only copy
 - Sonnet is not a judge in this campaign (an Anthropic network secret on the environment would collide with the session's own traffic).
 
 Latest state: `experiment/cloud/STATUS.md`.
+
+**2026-12-13 update.** Window extended to 2026-12-27. Extra seeds added at the user's request: fresh seeds 5 to 7 and in-conversation seeds 2 to 4 for all four models (864 more trials, 1872 in total). They are queued after the base plan's trials and violation labels. Labels on compliant trials of the extra seeds come last and will be partial at free-tier quota; see the budget table in `experiment/cloud/RUNBOOK.md`.

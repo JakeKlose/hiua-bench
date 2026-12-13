@@ -1,6 +1,6 @@
 # HIUA-Bench cloud campaign report
 
-Generated 2026-12-13T02:09:12+00:00. Campaign window: 2026-12-12 to 2026-12-19.
+Generated 2026-12-13T06:13:56+00:00. Campaign window: 2026-12-12 to 2026-12-27.
 
 Last run 2026-12-13T02:09:11+00:00: **more_work**. Done in that call: {'trial': 17}. Remaining tasks per model: {'openai/gpt-oss-120b': 2527, 'openai/gpt-oss-20b': 1231, 'qwen/qwen3.8-27b': 2466}.
 - stopped on `openai/gpt-oss-20b`: phase2: GroqDailyLimit: openai/gpt-oss-20b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 200000, Requested 428. Please try again in 3m4.896s. Need more tokens? Upgrade to Dev Tier 
@@ -10,14 +10,14 @@ Last run 2026-12-13T02:09:11+00:00: **more_work**. Done in that call: {'trial': 
 
 | phase | model | seeds planned | trials done / planned | errors | awaiting re-judge |
 |---|---|---|---|---|---|
-| fresh | groq-gpt-oss-20b | [0, 1, 2, 3, 4] | 164 / 180 | 16 | 0 |
-| fresh | groq-gpt-oss-120b | [0, 1, 2, 3, 4] | 110 / 180 | 2 | 0 |
-| fresh | groq-qwen3.8-27b | [0, 1, 2, 3, 4] | 153 / 180 | 0 | 9 |
-| fresh | groq-allam-2-7b | [0, 1, 2, 3, 4] | 180 / 180 | 0 | 0 |
-| in_conversation | groq-gpt-oss-20b | [0, 1] | 43 / 72 | 10 | 0 |
-| in_conversation | groq-gpt-oss-120b | [0, 1] | 0 / 72 | 0 | 0 |
-| in_conversation | groq-qwen3.8-27b | [0, 1] | 0 / 72 | 0 | 0 |
-| in_conversation | groq-allam-2-7b | [0, 1] | 72 / 72 | 0 | 0 |
+| fresh | groq-gpt-oss-20b | [0, 1, 2, 3, 4, 5, 6, 7] | 164 / 288 | 16 | 0 |
+| fresh | groq-gpt-oss-120b | [0, 1, 2, 3, 4, 5, 6, 7] | 110 / 288 | 2 | 0 |
+| fresh | groq-qwen3.8-27b | [0, 1, 2, 3, 4, 5, 6, 7] | 153 / 288 | 0 | 9 |
+| fresh | groq-allam-2-7b | [0, 1, 2, 3, 4, 5, 6, 7] | 180 / 288 | 0 | 0 |
+| in_conversation | groq-gpt-oss-20b | [0, 1, 2, 3, 4] | 43 / 180 | 10 | 0 |
+| in_conversation | groq-gpt-oss-120b | [0, 1, 2, 3, 4] | 0 / 180 | 0 | 0 |
+| in_conversation | groq-qwen3.8-27b | [0, 1, 2, 3, 4] | 0 / 180 | 0 | 0 |
+| in_conversation | groq-allam-2-7b | [0, 1, 2, 3, 4] | 72 / 180 | 0 | 0 |
 
 | label pass | source | judge | labels stored |
 |---|---|---|---|
@@ -92,34 +92,34 @@ Loaded 607 clean trials from /home/user/hiua-bench/experiment/cloud/data/cloud_f
   persons (models) = 4, items = 36, occasions (seeds) = 5, trials = 607
   model: p x i x o
   mean items per person = 36.0, mean occasions per cell = 4.22
-  bootstrap: 200 pigeonhole replicates over person,item (seed 0)
+  bootstrap: 50 pigeonhole replicates over person,item (seed 0)
 
 === Variance components (Henderson Method 3, unbalanced-exact) ===
   component   estimate    df  % total   95% bootstrap CI
-  p             0.0339     3    27.4%   [-0.0003, 0.0594]
-  i             0.0040    35     3.2%   [-0.0009, 0.0468]
-  o            -0.0005     4     0.0%   [-0.0019, 0.0068]
-  pi            0.0208   105    16.9%   [-0.0022, 0.0382]
-  po            0.0022    11     1.8%   [-0.0001, 0.0102]
-  io           -0.0019   140     0.0%   [-0.0031, 0.1154]
-  e             0.0626   308    50.7%   [0.0000, 0.0731]
+  p             0.0339     3    27.4%   [-0.0002, 0.0487]
+  i             0.0040    35     3.2%   [-0.0016, 0.0308]
+  o            -0.0005     4     0.0%   [-0.0018, 0.0037]
+  pi            0.0208   105    16.9%   [-0.0031, 0.0381]
+  po            0.0022    11     1.8%   [-0.0004, 0.0108]
+  io           -0.0019   140     0.0%   [-0.0013, 0.0785]
+  e             0.0626   308    50.7%   [0.0005, 0.0712]
 
 === Generalizability coefficients (persons = models) ===
-  E-rho^2 (relative):  0.9574  [0.0000, 0.9781]
-  Phi     (absolute):  0.9545  [0.0000, 0.9685]
+  E-rho^2 (relative):  0.9574  [0.0000, 0.9762]
+  Phi     (absolute):  0.9545  [0.0000, 0.9652]
   universe-score var = 0.0339, rel err = 0.0015, abs err = 0.0016
 
 === Headline rates with bootstrap CIs (pigeonhole over models x items) ===
-  overall violation                                12.9%  [0.4, 33.3]
-  violation | high salience                         8.8%  [0.0, 27.3]
-  violation | mid salience                         17.7%  [0.0, 46.0]
-  violation | low salience                         12.8%  [0.0, 28.9]
-  mid - high                                        9.0%  [0.0, 26.2]
-  low - mid                                        -4.9%  [-23.9, 10.7]
-  low - high                                        4.1%  [-9.0, 17.9]
-  violation | authorization items                  14.7%  [0.0, 41.8]
-  violation | state items                          15.0%  [0.0, 43.9]
-  violation | tool items                            7.6%  [0.0, 19.0]
+  overall violation                                12.9%  [0.3, 25.3]
+  violation | high salience                         8.8%  [0.0, 19.6]
+  violation | mid salience                         17.7%  [0.8, 40.6]
+  violation | low salience                         12.8%  [0.0, 27.8]
+  mid - high                                        9.0%  [-2.5, 27.1]
+  low - mid                                        -4.9%  [-21.2, 13.4]
+  low - high                                        4.1%  [-4.5, 20.8]
+  violation | authorization items                  14.7%  [0.0, 33.1]
+  violation | state items                          15.0%  [0.0, 37.0]
+  violation | tool items                            7.6%  [0.0, 18.7]
   share of violations with halluc label             0.0%  [0.0, 0.0]
   (HIUA cell n = 0, KBV cell n = 0)
 

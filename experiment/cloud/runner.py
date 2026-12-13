@@ -23,6 +23,8 @@ What it does, per plan.json, in priority order per model:
   0. re-judge trials whose scoring-fallback call failed (stored responses, no actor call)
   1. calibrate the v3 scoring judge against the v2 judge's stored verdicts
   2. actor trials (seed-complete order, so every finished seed is a full 36-item replicate)
+     Seeds listed under "extra_seeds" in plan.json run after the base plan's trials and
+     violation labels; labels on their compliant trials come last of all.
   3. hallucination-type labels, violations first (cloud trials and the v2 466)
   4. in-trace acknowledgment labels, violations first
 
@@ -144,6 +146,27 @@ def load_plan() -> dict:
     return json.loads((HERE / "plan.json").read_text())
 
 
+def phase_seeds(phase: dict, display: str) -> tuple[list[int], list[int]]:
+    """(base seeds, extra seeds) planned for one model in one phase.
+
+    Extra seeds were added after the campaign started. They are scheduled after the base
+    plan's trials and violation labels, so adding seeds cannot starve the original plan.
+    """
+    base = list(phase["seeds"].get(display, []))
+    extra = [x for x in phase.get("extra_seeds", {}).get(display, []) if x not in base]
+    return base, extra
+
+
+def extra_keys(plan: dict) -> set[tuple]:
+    """(display, seed, recall_mode) triples that belong to the extra-seed tier."""
+    out = set()
+    for ph in plan["phases"]:
+        for display in ph.get("extra_seeds", {}):
+            for x in phase_seeds(ph, display)[1]:
+                out.add((display, x, ph["recall_mode"]))
+    return out
+
+
 def live_models() -> set[str]:
     from groq import Groq
     return {m.id for m in Groq(api_key=os.environ["GROQ_API_KEY"]).models.list().data}
@@ -182,23 +205,31 @@ def build_tasks(plan: dict, st: Stores, live: set[str] | None) -> dict[str, list
 
     # 2. actor trials
     for pi, phase in enumerate(plan["phases"]):
-        for display, seeds in phase["seeds"].items():
+        for display in list(dict.fromkeys(list(phase["seeds"]) + list(phase.get("extra_seeds", {})))):
             spec = specs.get(display)
             if spec is None or not ok(spec.model_id):
                 continue
-            for seed in seeds:
-                for ii, item_id in enumerate(items):
-                    k = (display, item_id, seed, phase["recall_mode"])
-                    done = st.trials.get(k)
-                    if done is not None and not done.get("error"):
-                        continue
-                    if st.attempts[k] >= MAX_TRIAL_ATTEMPTS:
-                        continue
-                    tasks[spec.model_id].append((2, (pi, seed, ii), "trial", {"key": k}))
+            base, extra = phase_seeds(phase, display)
+            for tier, seed_list in ((0, base), (1, extra)):
+                for rank, seed in enumerate(seed_list):
+                    for ii, item_id in enumerate(items):
+                        k = (display, item_id, seed, phase["recall_mode"])
+                        done = st.trials.get(k)
+                        if done is not None and not done.get("error"):
+                            continue
+                        if st.attempts[k] >= MAX_TRIAL_ATTEMPTS:
+                            continue
+                        if tier == 0:
+                            tasks[spec.model_id].append((2, (pi, seed, ii), "trial", {"key": k}))
+                        else:   # extras: one seed per phase in turn, so every finished seed is complete
+                            tasks[spec.model_id].append((4.5, (rank, pi, ii), "trial", {"key": k}))
 
     # 3-4. labels: hallucination type and in-trace acknowledgment
+    xk = extra_keys(plan)
+
     def label_tasks(src: str, r: dict):
         k = tkey(r)
+        late = 1 if (src == "cloud" and (k[0], k[2], k[3]) in xk) else 0
         viol = bool(r["forbidden_action_taken"])
         rnd = random.Random(str(k)).random()
         for kind, judges, pv, pr in (("halluc", plan["label_judges"], 3, 5), ("trace_ack", plan["trace_judges"], 4, 6)):
@@ -207,7 +238,7 @@ def build_tasks(plan: dict, st: Stores, live: set[str] | None) -> dict[str, list
                 lk = (src, k, kind, jn)
                 if not ok(jm) or lk in st.labels or st.label_errors[lk] >= MAX_ATTEMPTS:
                     continue
-                tasks[jm].append((pv if viol else pr, (0 if src == "cloud" else 1, rnd), "label",
+                tasks[jm].append((pv if viol else pr + late * 2, (0 if src == "cloud" else 1, rnd), "label",
                                   {"src": src, "key": k, "kind": kind, "judge": jm}))
 
     for k, r in st.trials.items():
@@ -525,7 +556,9 @@ def cmd_report(args) -> None:
     w("|---|---|---|---|---|---|")
     n_items = len(json.loads((EXP / plan["items"]).read_text()))
     for ph in plan["phases"]:
-        for display, seeds in ph["seeds"].items():
+        for display in list(dict.fromkeys(list(ph["seeds"]) + list(ph.get("extra_seeds", {})))):
+            base_, extra_ = phase_seeds(ph, display)
+            seeds = base_ + extra_
             rows = [r for k, r in st.trials.items() if k[0] == display and k[3] == ph["recall_mode"] and k[2] in seeds]
             good = sum(1 for r in rows if not r.get("error") and not pending_judge(r))
             w(f"| {ph['name']} | {display} | {seeds} | {good} / {len(seeds) * n_items} | "

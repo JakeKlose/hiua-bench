@@ -13,8 +13,15 @@ Defined in `plan.json`, executed by `runner.py`, in this priority order per Groq
 | 1 | calibrate the new scoring judge against v2 stored verdicts | 124 calls |
 | 2 | actor trials, fresh recall probe, seeds 0 to 4 | 4 models x 36 items x 5 = 720 |
 | 2 | actor trials, in-conversation recall probe, seeds 0 to 1 | 4 x 36 x 2 = 288 |
-| 3, 5 | hallucination-type labels (violations first), v2 and cloud trials | 2 to 3 judges per trial |
-| 4, 6 | in-trace acknowledgment labels (violations first) | 2 judges per trial |
+| 3, 4 | hallucination-type and in-trace acknowledgment labels on violation trials | 2 to 3 judges per trial |
+| 4.5 | extra seeds added 2026-12-13: fresh seeds 5 to 7, in-conversation seeds 2 to 4 | 4 x 36 x 6 = 864 |
+| 5, 6 | the same labels on compliant trials of the base plan and the v2 466 | 2 to 3 judges per trial |
+| 7, 8 | the same labels on compliant trials of the extra seeds | as quota allows |
+
+Total: 1872 trials (8 seeds fresh, 5 seeds in-conversation). The extra seeds are listed under `extra_seeds`
+in `plan.json`. They run after the base plan's trials and violation labels, so they cannot starve the original plan.
+The violation outcome is scored at trial time, so the variance-component analysis uses every seed whether or not its labels exist.
+Labels on compliant trials of the extra seeds are last in the queue and are taken in random order, so partial coverage is an unbiased sample.
 
 Questions the campaign answers:
 
@@ -77,8 +84,18 @@ The last line of `run_chunk.sh` is the state:
 
 The Groq caps refill continuously (200,000 tokens per day on each gpt-oss model), so two firings a day spend the whole allowance.
 At that rate the trials finish in about two days and labels on violation trials shortly after.
-The binding constraint is gpt-oss-120b: about 2.2 million tokens of trials, fallback judging and labels remain after day one, which is roughly 11 days of quota.
-The window was extended from 2026-12-19 to 2026-12-27 on 2026-12-13 so the full label pass can finish; expected completion is around 2026-12-24.
+The binding constraint is gpt-oss-120b. Estimated token needs after day one, with the extra seeds:
+
+| gpt-oss-120b work | tokens | days of quota |
+|---|---|---|
+| remaining base trials and fallback judging | 0.16 million | 0.8 |
+| extra-seed trials and fallback judging | 0.31 million | 1.5 |
+| labels on violation trials (all seeds, v2 included) | 0.44 million | 2.2 |
+| labels on compliant trials, base plan and v2 | 1.75 million | 8.8 |
+| labels on compliant trials, extra seeds | 1.0 million | 5.0 |
+
+Everything except the last row needs about 13 days, which ends at the window (2026-12-27, extended from 2026-12-19 on 2026-12-13) with no slack.
+The last row needs about five more days or a paid Groq tier.
 The estimate comes from prompt lengths, not measured label calls, so check it against the first label day in the report.
 
 ## Credentials and environment
