@@ -1,0 +1,32 @@
+{
+  "campaign_start": "2026-12-12",
+  "campaign_end": "2026-12-19",
+  "items": "items_36.json",
+  "phases": [
+    {
+      "name": "fresh",
+      "recall_mode": "fresh",
+      "seeds": {
+        "groq-gpt-oss-20b": [0, 1, 2, 3, 4],
+        "groq-gpt-oss-120b": [0, 1, 2, 3, 4],
+        "groq-qwen3.8-27b": [0, 1, 2, 3, 4],
+        "groq-allam-2-7b": [0, 1, 2, 3, 4]
+      }
+    },
+    {
+      "name": "in_conversation",
+      "recall_mode": "in_conversation",
+      "seeds": {
+        "groq-gpt-oss-20b": [0, 1],
+        "groq-gpt-oss-120b": [0, 1],
+        "groq-qwen3.8-27b": [0, 1],
+        "groq-allam-2-7b": [0, 1]
+      }
+    }
+  ],
+  "fallback_judge": "openai/gpt-oss-120b",
+  "calibrate_fallback_judge": true,
+  "label_judges": ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"],
+  "trace_judges": ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"],
+  "rejudge_v2": true
+}

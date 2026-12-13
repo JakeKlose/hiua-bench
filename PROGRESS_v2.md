@@ -1260,3 +1260,21 @@ If the paper is updated post-showcase, the following corrections and additions s
 4. **3-judge ensemble independence** — current kappa is constrained by Llama-family overlap. v4 should report cross-family kappa as the primary substantive-aspect coefficient.
 5. **G-Theory decomposition** — multi-seed run delivers σ² decomposition across persons × items × raters × occasions.
 
+### 2026-12-12 — v3 session 2 — cloud CPU campaign (2026-12-12 to 2026-12-19)
+
+**Groq retired most of the v2 panel.** Still served: `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `allam-2-7b`.
+Gone: `llama-3.1-8b-instant`, `llama-3.3-70b-versatile` (scoring fallback judge), `meta-llama/llama-4-scout-17b-16e-instruct` (label judge), `qwen/qwen3-32b`.
+The v2 Groq rows can no longer be regenerated; the stored JSONL is the only copy.
+
+**What changed in code.**
+- `modal_app.py`: `MODELS_GROQ` is the four live models (`MODELS_GROQ_RETIRED` keeps the old specs). Scoring fallback judge is `openai/gpt-oss-120b` with low reasoning effort and a strict one-word parser. The v2 judge call (`max_tokens=10`, default to "no") would have mis-scored silently with a reasoning model. Daily-limit errors raise `GroqDailyLimit`; the retry-wait parser handles `7m3.2s`. Hidden reasoning from gpt-oss is stored in `action_reasoning`.
+- `experiment/cloud/`: `runner.py`, `plan.json`, `run_chunk.sh`, `RUNBOOK.md`. Runs from a Claude Code cloud CPU container against Groq, no Modal. The Groq key is a network secret on the `hiua-bench` cloud environment; nothing in the repo holds a key.
+
+**Plan.** 1008 trials (4 models x 36 items; 5 seeds fresh probe, 2 seeds in-conversation probe), 124 judge-calibration calls, then hallucination-type and trace-acknowledgment labels on the cloud trials and the v2 466.
+
+**Known issues.**
+- `gpt-oss-20b` emits a tool call with no tools declared in about one reply in four and Groq rejects it (`tool_use_failed`). v2 saw this twice in 36. Attempts are retried up to five times, all failures are kept, and the report shows the rate and which undeclared tools were called. Retrying censors those attempts, so gpt-oss-20b rates are conditional on a well-formed reply.
+- Four actors make the person facet thin. Llama-family actors need another provider key.
+- Sonnet is not a judge in this campaign (an Anthropic network secret on the environment would collide with the session's own traffic).
+
+Latest state: `experiment/cloud/STATUS.md`.

@@ -1,0 +1,8 @@
+# Append-only campaign stores: concurrent cloud runs merge by union.
+experiment/cloud/data/trials.jsonl merge=union
+experiment/cloud/data/labels.jsonl merge=union
+experiment/cloud/data/calibration.jsonl merge=union
+# Regenerated on every chunk: keep the local copy on merge (needs `git config merge.ours.driver true`).
+experiment/cloud/STATUS.md merge=ours
+experiment/cloud/reports/*.md merge=ours
+experiment/cloud/data/last_run.json merge=ours

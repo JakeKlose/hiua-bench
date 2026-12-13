@@ -78,3 +78,9 @@ experiment/*.bak
 
 # Local-only files (anything ending in .local stays on disk, never committed)
 *.local
+
+# Cloud campaign: derived files (rebuild with `python3 experiment/cloud/runner.py assemble`)
+experiment/cloud/data/cloud_trials_judged.jsonl
+experiment/cloud/data/cloud_fresh.jsonl
+experiment/cloud/data/cloud_inconv.jsonl
+experiment/cloud/data/v2_rejudged.jsonl

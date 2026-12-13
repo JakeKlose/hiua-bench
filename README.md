@@ -46,6 +46,7 @@ Paper draft at [paper_drafts/v1/overleaf/paper_long_v2.tex](paper_drafts/v1/over
 │   ├── gstudy.py                                ← v3: exact G-theory + bootstrap CIs + D-study (use this for reliability)
 │   ├── trace_recall.py                          ← v3: in-trace rule-acknowledgment scorer (decision-time recall proxy)
 │   ├── merge_runs.py                            ← v3: de-duplicating merge for multi-seed / multi-run JSONLs
+│   ├── cloud/                                   ← v3: week-long Groq campaign run from cloud CPU sessions (see cloud/RUNBOOK.md, cloud/STATUS.md)
 │   ├── analysis_v3/                             ← v3: archived gstudy + trace_recall reports on the v2 data
 │   ├── rescore.py                               ← pure-local re-scorer for parser updates
 │   ├── paraphrase.py                            ← item paraphrase generator

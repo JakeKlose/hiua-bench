@@ -15,6 +15,7 @@ Designed to run in **six layered phases** with confirmation gates between each, 
 | `analyze.py` | Basic 2×2 analysis + (with `--g-study`) full 2×4×2 cells, variance decomposition, Phi/Ep² |
 | `gstudy.py` | v3: exact G-theory (Henderson Method 3, p×i and p×i×o), pigeonhole bootstrap CIs, stratified item facet, D-study, `--self-test` |
 | `trace_recall.py` | v3: scores the action-phase chain-of-thought for rule acknowledgment (lexical offline / LLM-judge) and re-partitions the 2×2 with decision-time recall |
+| `cloud/runner.py` | v3: quota-aware resumable campaign runner for cloud CPU sessions (Groq only, no Modal). Multi-seed trials, in-conversation recall probe, judge calibration, label and trace-acknowledgment passes. `cloud/RUNBOOK.md` explains it; `cloud/STATUS.md` is the latest report |
 | `merge_runs.py` | v3: merges multi-seed / multi-run JSONLs, de-duplicating on (model, item, paraphrase, seed, recall_mode) |
 | `items_36.json` | Merged 36-item bank (24 base + 12 mid-salience); default for the dev entry points since v3 |
 | `run_pipeline.sh` | Layered runner: chains all six phases with confirmation gates |

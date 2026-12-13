@@ -1,0 +1,18 @@
+{
+ "ts": "2026-12-12T23:55:04+00:00",
+ "status": "more_work",
+ "done": {
+  "calib": 39,
+  "trial": 43,
+  "trial_error": 8
+ },
+ "errors": {},
+ "exhausted": {},
+ "remaining": {
+  "openai/gpt-oss-120b": 1355,
+  "openai/gpt-oss-20b": 739,
+  "qwen/qwen3.8-27b": 1263,
+  "allam-2-7b": 238
+ },
+ "not_served": []
+}
