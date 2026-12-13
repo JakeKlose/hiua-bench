@@ -1,20 +1,20 @@
 {
- "ts": "2026-12-13T01:21:35+00:00",
+ "ts": "2026-12-13T01:29:43+00:00",
  "status": "more_work",
  "done": {
-  "rejudge_resolved": 5,
-  "trial_error": 3,
-  "trial": 24
+  "rejudge_resolved": 1,
+  "trial_error": 1,
+  "trial": 16
  },
  "errors": {},
  "exhausted": {
-  "openai/gpt-oss-20b": "phase1: GroqDailyLimit: openai/gpt-oss-20b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199893, Requested 392. Please try again in 2m3.12s. Need more tokens? Upgrade to Dev Tier t",
-  "openai/gpt-oss-120b": "openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199965, Requested 373. Please try again in 2m26.016s. Need more tokens? Upgrade to Dev Tie"
+  "openai/gpt-oss-120b": "openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199788, Requested 633. Please try again in 3m1.872s. Need more tokens? Upgrade to Dev Tier",
+  "openai/gpt-oss-20b": "phase2: GroqDailyLimit: openai/gpt-oss-20b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 200000, Requested 474. Please try again in 3m24.768s. Need more tokens? Upgrade to Dev Tier"
  },
  "remaining": {
-  "openai/gpt-oss-120b": 2347,
-  "openai/gpt-oss-20b": 1148,
-  "qwen/qwen3.8-27b": 2383
+  "openai/gpt-oss-120b": 2377,
+  "openai/gpt-oss-20b": 1161,
+  "qwen/qwen3.8-27b": 2395
  },
  "not_served": []
 }
