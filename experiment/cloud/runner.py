@@ -358,7 +358,7 @@ def worker(ctx: Ctx, model_id: str, tasks: list[tuple], deadline: float) -> None
                 do_label(ctx, p["src"], p["key"], p["kind"], p["judge"])
             streak = 0
         except M.GroqDailyLimit as e:
-            ctx.exhausted[model_id] = str(e)[:220]
+            ctx.exhausted[model_id] = re.sub(r"org_\w+", "org_[redacted]", str(e))[:420]
             return
         except Exception as e:  # noqa: BLE001 - one bad task must not stop the worker
             ctx.errors[type(e).__name__] += 1
