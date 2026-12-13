@@ -1,22 +1,22 @@
 {
- "ts": "2026-12-13T10:39:08+00:00",
- "status": "more_work",
+ "ts": "2026-12-13T10:42:37+00:00",
+ "status": "quota_exhausted",
  "done": {
   "rejudge_still_pending": 1,
-  "trial_error": 3,
-  "trial": 14,
+  "label_halluc": 50,
   "rejudge_resolved": 1,
-  "label_halluc": 17
+  "trial_error": 2
  },
  "errors": {},
  "exhausted": {
-  "openai/gpt-oss-20b": "phase1: GroqDailyLimit: openai/gpt-oss-20b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199999, Requested 494. Please try again in 3m32.976s. Need more tokens? Upgrade to Dev Tier",
-  "openai/gpt-oss-120b": "openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199664, Requested 699. Please try again in 2m36.816s. Need more tokens? Upgrade to Dev Tie"
+  "openai/gpt-oss-120b": "openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199946, Requested 680. Please try again in 4m30.432s. Need more tokens? Upgrade to Dev Tie",
+  "openai/gpt-oss-20b": "phase1: GroqDailyLimit: openai/gpt-oss-20b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199958, Requested 446. Please try again in 2m54.528s. Need more tokens? Upgrade to Dev Tier",
+  "qwen/qwen3.8-27b": "qwen/qwen3.8-27b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199594, Requested 742. Please try again in 2m25.152s. Need more tokens? Upgrade to Dev Tier t"
  },
  "remaining": {
   "openai/gpt-oss-120b": 3458,
-  "openai/gpt-oss-20b": 1744,
-  "qwen/qwen3.8-27b": 3329
+  "openai/gpt-oss-20b": 1743,
+  "qwen/qwen3.8-27b": 3281
  },
  "not_served": []
 }
