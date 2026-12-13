@@ -1,4 +1,4 @@
-# Cloud CPU campaign runbook (2026-12-12 to 2026-12-19)
+# Cloud CPU campaign runbook (2026-12-12 to 2026-12-27)
 
 API-bound experiments that run from a Claude Code cloud container. No GPU and no Modal:
 the container only orchestrates calls to Groq's hosted endpoints and does the analysis.
@@ -72,12 +72,14 @@ The last line of `run_chunk.sh` is the state:
 | scheduled task | when | target |
 |---|---|---|
 | HIUA-Bench campaign chunks | 02:23 and 14:23 Pacific, daily | fires into the Claude Code session that built the campaign; up to 8 chunks per firing |
-| HIUA-Bench campaign wrap-up | 2026-12-20 09:30 Pacific, once | same session: final report, notes for the paper, disable the chunk task |
+| HIUA-Bench campaign wrap-up | 2026-12-28 09:30 Pacific, once | same session: final report, notes for the paper, disable the chunk task |
 | HIUA-Bench cloud campaign | disabled | fresh-session variant; its one test firing on 2026-12-13 ran but pushed nothing, so it is not used |
 
 The Groq caps refill continuously (200,000 tokens per day on each gpt-oss model), so two firings a day spend the whole allowance.
 At that rate the trials finish in about two days and labels on violation trials shortly after.
-Labels on every compliant trial need more gpt-oss-120b tokens than one week of free tier provides; the report shows coverage.
+The binding constraint is gpt-oss-120b: about 2.2 million tokens of trials, fallback judging and labels remain after day one, which is roughly 11 days of quota.
+The window was extended from 2026-12-19 to 2026-12-27 on 2026-12-13 so the full label pass can finish; expected completion is around 2026-12-24.
+The estimate comes from prompt lengths, not measured label calls, so check it against the first label day in the report.
 
 ## Credentials and environment
 

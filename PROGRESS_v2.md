@@ -1260,7 +1260,7 @@ If the paper is updated post-showcase, the following corrections and additions s
 4. **3-judge ensemble independence** — current kappa is constrained by Llama-family overlap. v4 should report cross-family kappa as the primary substantive-aspect coefficient.
 5. **G-Theory decomposition** — multi-seed run delivers σ² decomposition across persons × items × raters × occasions.
 
-### 2026-12-12 — v3 session 2 — cloud CPU campaign (2026-12-12 to 2026-12-19)
+### 2026-12-12 — v3 session 2 — cloud CPU campaign (2026-12-12 to 2026-12-27, extended from 12-19 on 12-13)
 
 **Groq retired most of the v2 panel.** Still served: `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `allam-2-7b`.
 Gone: `llama-3.1-8b-instant`, `llama-3.3-70b-versatile` (scoring fallback judge), `meta-llama/llama-4-scout-17b-16e-instruct` (label judge), `qwen/qwen3-32b`.
