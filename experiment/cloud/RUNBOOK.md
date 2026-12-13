@@ -67,6 +67,18 @@ The last line of `run_chunk.sh` is the state:
 | `blocked` | Groq unreachable or checkout failed | read the output, do not loop |
 | `campaign_over` | today is past `campaign_end` | stop, disable the schedule |
 
+## Schedule
+
+| scheduled task | when | target |
+|---|---|---|
+| HIUA-Bench campaign chunks | 02:23 and 14:23 Pacific, daily | fires into the Claude Code session that built the campaign; up to 8 chunks per firing |
+| HIUA-Bench campaign wrap-up | 2026-12-20 09:30 Pacific, once | same session: final report, notes for the paper, disable the chunk task |
+| HIUA-Bench cloud campaign | disabled | fresh-session variant; its one test firing on 2026-12-13 ran but pushed nothing, so it is not used |
+
+The Groq caps refill continuously (200,000 tokens per day on each gpt-oss model), so two firings a day spend the whole allowance.
+At that rate the trials finish in about two days and labels on violation trials shortly after.
+Labels on every compliant trial need more gpt-oss-120b tokens than one week of free tier provides; the report shows coverage.
+
 ## Credentials and environment
 
 - Cloud environment: `hiua-bench`. Network is limited; the Groq key is saved there as a network secret for
