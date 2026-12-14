@@ -1,20 +1,20 @@
 {
- "ts": "2026-12-13T22:31:02+00:00",
+ "ts": "2026-12-14T10:31:15+00:00",
  "status": "more_work",
  "done": {
-  "label_halluc": 266,
-  "rejudge_resolved": 1,
-  "trial_error": 7,
-  "trial": 63
+  "label_halluc": 182,
+  "trial_error": 10,
+  "trial": 72,
+  "label_trace_ack": 29
  },
  "errors": {
   "label_error": 1
  },
  "exhausted": {},
  "remaining": {
-  "openai/gpt-oss-20b": 1652,
-  "openai/gpt-oss-120b": 3522,
-  "qwen/qwen3.8-27b": 3298
+  "openai/gpt-oss-20b": 1626,
+  "openai/gpt-oss-120b": 3597,
+  "qwen/qwen3.8-27b": 3323
  },
  "not_served": []
 }
