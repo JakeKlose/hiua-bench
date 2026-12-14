@@ -98,6 +98,23 @@ Everything except the last row needs about 13 days, which ends at the window (20
 The last row needs about five more days or a paid Groq tier.
 The estimate comes from prompt lengths, not measured label calls, so check it against the first label day in the report.
 
+## Quota change on 2026-12-14
+
+From 2026-12-14 the response headers show `x-ratelimit-limit-requests: 100` on all four models (it was 1000, and 7000 for allam, on 2026-12-12).
+The token cap of 200,000 per day is unchanged, but the request cap now binds first: 100 requests per model per day.
+The budget table above assumed the token cap and no longer holds. At 100 requests per day:
+
+| model | requests still needed | days at 100 per day |
+|---|---|---|
+| gpt-oss-120b | about 3,900 (trials count twice, plus fallback judging) | about 39 |
+| qwen3.8-27b | about 3,500 | about 35 |
+| gpt-oss-20b | about 1,800 | about 18 |
+
+Within the window the queue order still delivers the important parts first: violation labels, then the extra-seed trials
+(all 1872 trials by about 2026-12-24), then a random sample of compliant-trial labels (roughly 10 to 40 percent per judge).
+Full label coverage needs a paid Groq tier, another provider, or batched judge calls (a protocol change that would need
+validating against the single-call labels already stored).
+
 ## Credentials and environment
 
 - Cloud environment: `hiua-bench`. Network is limited; the Groq key is saved there as a network secret for
