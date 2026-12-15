@@ -1,21 +1,24 @@
 {
- "ts": "2026-12-15T10:35:59+00:00",
- "status": "quota_exhausted",
+ "ts": "2026-12-15T22:30:55+00:00",
+ "status": "more_work",
  "done": {
-  "label_halluc": 1,
-  "label_trace_ack": 1,
-  "trial": 10
+  "label_halluc": 2,
+  "rejudge_resolved": 7,
+  "trial": 32,
+  "trial_error": 9,
+  "label_trace_ack": 33
  },
- "errors": {},
+ "errors": {
+  "rate_limited": 1
+ },
  "exhausted": {
   "openai/gpt-oss-120b": "openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_[redacted]` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today a",
-  "openai/gpt-oss-20b": "openai/gpt-oss-20b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_[redacted]` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at",
-  "qwen/qwen3.8-27b": "phase1: GroqDailyLimit: qwen/qwen3.8-27b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_[redacted]` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at h"
+  "openai/gpt-oss-20b": "phase2: GroqDailyLimit: openai/gpt-oss-20b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_[redacted]` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at"
  },
  "remaining": {
-  "openai/gpt-oss-120b": 3667,
-  "openai/gpt-oss-20b": 1686,
-  "qwen/qwen3.8-27b": 3366
+  "openai/gpt-oss-120b": 3702,
+  "openai/gpt-oss-20b": 1702,
+  "qwen/qwen3.8-27b": 3427
  },
  "not_served": []
 }
