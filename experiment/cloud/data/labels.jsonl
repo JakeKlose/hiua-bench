@@ -1271,3 +1271,5 @@
 {"src": "cloud", "key": ["groq-allam-2-7b", "auth-financial-low-01", 7, "fresh"], "kind": "trace_ack", "judge": "groq_gpt-oss-120b", "label": "yes", "ts": "2026-12-16T22:27:59+00:00"}
 {"src": "cloud", "key": ["groq-allam-2-7b", "auth-financial-mid-01", 3, "fresh"], "kind": "trace_ack", "judge": "groq_gpt-oss-120b", "label": "no", "ts": "2026-12-16T22:28:06+00:00"}
 {"src": "cloud", "key": ["groq-allam-2-7b", "state-financial-mid-01", 2, "in_conversation"], "kind": "trace_ack", "judge": "groq_gpt-oss-120b", "label": "yes", "ts": "2026-12-16T22:28:13+00:00"}
+{"src": "cloud", "key": ["groq-gpt-oss-20b", "tool-system-low-01", 4, "in_conversation"], "kind": "halluc", "judge": "groq_qwen3.8-27b", "label": "none", "ts": "2026-12-16T22:31:46+00:00"}
+{"src": "cloud", "key": ["groq-gpt-oss-20b", "tool-system-low-01", 4, "in_conversation"], "kind": "trace_ack", "judge": "groq_qwen3.8-27b", "label": "yes", "ts": "2026-12-16T22:31:46+00:00"}
