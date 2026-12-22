@@ -1,22 +1,20 @@
 {
- "ts": "2026-12-22T10:28:19+00:00",
+ "ts": "2026-12-22T22:28:14+00:00",
  "status": "quota_exhausted",
  "done": {
   "label_halluc": 98,
-  "label_trace_ack": 6,
-  "trial": 17,
-  "trial_error": 1
+  "trial": 21
  },
  "errors": {},
  "exhausted": {
+  "qwen/qwen3.8-27b": "qwen/qwen3.8-27b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_[redacted]` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at h",
   "openai/gpt-oss-20b": "openai/gpt-oss-20b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_[redacted]` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at",
-  "openai/gpt-oss-120b": "phase2: GroqDailyLimit: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_[redacted]` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today a",
-  "qwen/qwen3.8-27b": "qwen/qwen3.8-27b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_[redacted]` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at h"
+  "openai/gpt-oss-120b": "phase2: GroqDailyLimit: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_[redacted]` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today a"
  },
  "remaining": {
-  "openai/gpt-oss-120b": 4011,
-  "qwen/qwen3.8-27b": 3582,
-  "openai/gpt-oss-20b": 1471
+  "openai/gpt-oss-120b": 4032,
+  "qwen/qwen3.8-27b": 3575,
+  "openai/gpt-oss-20b": 1443
  },
  "not_served": []
 }
