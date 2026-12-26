@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-25T22:28:26+00:00",
+ "ts": "2026-12-26T10:28:18+00:00",
  "status": "quota_exhausted",
  "done": {
   "label_halluc": 147
@@ -11,9 +11,9 @@
   "openai/gpt-oss-120b": "openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_[redacted]` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today a"
  },
  "remaining": {
-  "openai/gpt-oss-120b": 3828,
-  "qwen/qwen3.8-27b": 3337,
-  "openai/gpt-oss-20b": 1177
+  "openai/gpt-oss-120b": 3779,
+  "qwen/qwen3.8-27b": 3288,
+  "openai/gpt-oss-20b": 1128
  },
  "not_served": []
 }
